@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { takeSelectedAudioFile } from './audioFileSelection';
 
 interface CryptoData {
   symbol: string;
@@ -280,7 +281,7 @@ const CryptoDanceVisualization = () => {
 
   // Handle file upload
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+    const file = takeSelectedAudioFile(event.target);
     if (file) {
       // Clean up existing audio resources
       if (audioElement.current) {
