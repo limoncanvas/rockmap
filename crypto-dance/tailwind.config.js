@@ -6,6 +6,11 @@ export default {
   ],
   theme: {
     extend: {
+      fontSize: {
+        // Used by the treemap tile prices (text-tiny); Tailwind has no
+        // built-in tiny size, so without this the class emits no CSS.
+        tiny: ['0.625rem', { lineHeight: '0.875rem' }],
+      },
       colors: {
         'dark': {
           '900': '#111827',
