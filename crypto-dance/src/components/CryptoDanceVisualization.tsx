@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { formatChange } from './changeIndicator';
 
 interface CryptoData {
   symbol: string;
@@ -377,7 +378,7 @@ const CryptoDanceVisualization = () => {
                     <div className="text-white font-bold text-6xl">{crypto.symbol}</div>
                     <div className="text-white text-2xl">${crypto.price.toLocaleString()}</div>
                     <div className={crypto.change > 0 ? "text-green-300 text-xl" : "text-red-300 text-xl"}>
-                      ▼ {crypto.change}%
+                      {formatChange(crypto.change)}
                     </div>
                     <div className="text-white text-sm absolute bottom-2">Dominance: {crypto.dominance}%</div>
                   </div>
@@ -411,7 +412,7 @@ const CryptoDanceVisualization = () => {
                       <div className="text-white font-bold text-4xl">{crypto.symbol}</div>
                       <div className="text-white text-xl">${crypto.price.toLocaleString()}</div>
                       <div className={crypto.change > 0 ? "text-green-300" : "text-red-300"}>
-                        ▼ {crypto.change}%
+                        {formatChange(crypto.change)}
                       </div>
                     </div>
                   );
